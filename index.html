@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffafc">
+    <title>StudyFlow — your gentle study space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#dashboard" aria-label="StudyFlow home"><svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Open book"><defs><linearGradient id="studyflow-book-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ddff"/><stop offset="1" stop-color="#ffddeb"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="url(#studyflow-book-bg)"/><path d="M24 17c-4.1-3.1-9-3.4-14-2.2v19c5.1-1.2 9.9-.9 14 2.2 4.1-3.1 8.9-3.4 14-2.2v-19c-5.1-1.2-9.9-.9-14 2.2Z" fill="#fffdfd" stroke="#68558f" stroke-width="2" stroke-linejoin="round"/><path d="M24 17v19M14 20c3-.5 5.6-.1 7.5 1M14 25c3-.5 5.6-.1 7.5 1M34 20c-3-.5-5.6-.1-7.5 1M34 25c-3-.5-5.6-.1-7.5 1" fill="none" stroke="#a48bd4" stroke-width="1.5" stroke-linecap="round"/><path d="M37 9v5M34.5 11.5h5" stroke="#bd85a7" stroke-width="1.6" stroke-linecap="round"/></svg><span class="brand-name">StudyFlow<small>your happy study place</small></span></a>
+        <p class="nav-caption">YOUR SPACE</p>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#dashboard" data-view="dashboard"><span>⌂</span>Dashboard</a>
+          <a class="nav-link" href="#tasks" data-view="tasks"><span>☑</span>My Tasks <b class="nav-count" id="nav-pending">0</b></a>
+          <a class="nav-link" href="#subjects" data-view="subjects"><span>▤</span>Subjects</a>
+          <a class="nav-link" href="#calendar" data-view="calendar"><span>▦</span>Study Calendar</a>
+          <a class="nav-link" href="#focus" data-view="focus"><span>◷</span>Focus Room</a>
+          <a class="nav-link" href="#progress" data-view="progress"><span>↗</span>Progress</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="streak-card"><span class="streak-icon">✦</span>
+            <div><strong id="streak-count">A little every day</strong><small>makes a lovely streak</small></div>
+          </div>
+          <button class="profile" id="profile-open" type="button" aria-label="Open your profile settings"><span class="avatar" id="profile-avatar">✿</span><span class="profile-copy"><strong id="profile-name">My study space</strong><small>Edit your profile</small></span><span class="profile-dots" aria-hidden="true">···</span></button></div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="breadcrumbs"><span id="space-owner">My space</span><span class="crumb-dot">·</span><strong id="page-crumb">Dashboard</strong></div>
+          <div class="topbar-right"><span class="today-pill"><span class="live-dot"></span><span id="top-date"></span></span><button class="icon-button" id="quick-add" type="button" aria-label="Add a task" title="Add a task">＋</button></div>
+        </header>
+        <section class="view active" id="view-dashboard" data-title="Dashboard">
+          <div class="welcome-banner">
+            <div class="welcome-copy"><span class="eyebrow"><span class="eyebrow-star">✦</span> YOUR LITTLE CORNER OF CALM</span>
+              <h1>Good <span id="greeting-time">morning</span>, <span id="greeting-name">there</span>!<br>let's make today <em>count.</em></h1>
+              <p id="motivation">A little progress each day adds up to lovely things.</p>
+              <div class="welcome-date"><span>☼</span><span id="welcome-date"></span></div>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="art-sun"></div>
+              <div class="art-cloud cloud-one"></div>
+              <div class="art-cloud cloud-two"></div>
+              <div class="art-book book-back"></div>
+              <div class="art-book book-front"><span>little by little</span><i>✿</i></div>
+              <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span><span class="art-flower">✿</span></div>
+          </div>
+          <div class="section-heading overview-heading">
+            <div><span class="eyebrow">A GENTLE CHECK-IN</span>
+              <h2>Your progress, at a glance</h2>
+            </div>
+            <span class="muted-note">Every little win counts <span>♡</span></span></div>
+          <div class="overview-grid">
+            <article class="progress-card card">
+              <div class="progress-copy"><span class="eyebrow">TASK PROGRESS</span>
+                <h3 id="progress-fraction">0 <small>/ 0</small></h3>
+                <p>tasks completed</p>
+                <div class="progress-legend"><span><i class="legend-dot lavender-dot"></i>Done</span><span><i class="legend-dot pale-dot"></i>To do</span></div>
+              </div>
+              <div class="progress-ring" id="dashboard-ring" role="img" aria-label="0 percent of tasks completed">
+                <div class="ring-inner"><strong id="completion-percent">0%</strong><span>complete</span></div>
+                <span class="ring-spark">✦</span></div>
+            </article>
+            <article class="stat-card stat-lavender card"><span class="stat-icon">☷</span><span class="stat-label">ON YOUR LIST</span><strong id="total-stat">0</strong><small>tasks in total</small><span class="stat-decoration">✧</span></article>
+            <article class="stat-card stat-mint card"><span class="stat-icon">✓</span><span class="stat-label">LITTLE WINS</span><strong id="done-stat">0</strong><small>tasks completed</small><span class="stat-decoration">✿</span></article>
+            <article class="stat-card stat-peach card"><span class="stat-icon">♡</span><span class="stat-label">STILL TO DO</span><strong id="pending-stat">0</strong><small>you've got this</small><span class="stat-decoration">✦</span></article>
+          </div>
+          <div class="dashboard-columns">
+            <section class="card plan-card">
+              <div class="section-heading">
+                <div><span class="eyebrow">YOUR DAY, YOUR PACE</span>
+                  <h2>Today's study plan</h2>
+                </div>
+                <button class="text-button" data-go="tasks">See all <span>→</span></button></div>
+              <div id="today-task-list" class="task-list"></div>
+              <button class="add-task-inline" id="add-task-inline"><span>＋</span> Add a little task</button></section>
+            <section class="card week-card">
+              <div class="section-heading">
+                <div><span class="eyebrow">SHOWING UP IS THE MAGIC</span>
+                  <h2>This week</h2>
+                </div>
+                <span class="week-badge">✦ THIS WEEK</span></div>
+              <div class="week-summary"><strong id="week-hours">0h</strong><span>study time logged</span><span class="week-summary-divider"></span><strong id="week-done">0</strong><span>tasks finished</span></div>
+              <div class="chart-wrap">
+                <div class="chart-y-labels"><span>4h</span><span>2h</span><span>0</span></div>
+                <div class="week-chart" id="week-chart" aria-label="Study hours this week"></div>
+              </div>
+              <div class="chart-legend"><span><i class="legend-dot lavender-dot"></i>Study hours</span><span><i class="legend-dot pink-dot"></i>Tasks done</span></div>
+            </section>
+          </div>
+          <div class="quote-strip"><span class="quote-flower">✿</span><span id="quote-text">You don't have to see the whole staircase, just take the first step.</span><span class="quote-heart">♡</span></div>
+        </section>
+        <section class="view" id="view-tasks" data-title="My Tasks">
+          <div class="page-intro"><span class="eyebrow">ONE THING AT A TIME</span>
+            <div class="intro-row">
+              <div>
+                <h1><span data-personal-heading="task garden">Your task garden</span> <span>✿</span></h1>
+                <p>A soft place to gather everything on your mind.</p>
+              </div>
+              <button class="primary-button" data-add-task>＋ Add a task</button></div>
+          </div>
+          <div class="filter-row">
+            <div class="filter-tabs" id="task-filters" role="group" aria-label="Filter tasks"><button type="button" class="filter-tab selected" data-filter="all" aria-pressed="true">All tasks</button><button type="button" class="filter-tab" data-filter="today" aria-pressed="false">Today</button><button type="button" class="filter-tab" data-filter="upcoming" aria-pressed="false">Upcoming</button><button type="button" class="filter-tab" data-filter="completed" aria-pressed="false">Completed</button></div>
+            <span id="task-count-label" class="muted-note" aria-live="polite"></span></div>
+          <div id="all-task-list" class="card full-task-list"></div>
+        </section>
+        <section class="view" id="view-subjects" data-title="Subjects">
+          <div class="page-intro"><span class="eyebrow">ALL THE THINGS YOU'RE LEARNING</span>
+            <div class="intro-row">
+              <div>
+                <h1>Your subjects <span>✧</span></h1>
+                <p>Every subject is a new little world to explore.</p>
+              </div>
+              <button class="primary-button" id="add-subject">＋ Add a subject</button></div>
+          </div>
+          <div class="subject-summary card">
+            <div class="subject-summary-icon">✿</div>
+            <div><strong id="subject-summary-count">0 subjects</strong>
+              <p>Growing your curiosity, one day at a time.</p>
+            </div>
+            <div class="subject-summary-flower">✧</div>
+          </div>
+          <div class="subject-grid" id="subject-grid"></div>
+        </section>
+        <section class="view" id="view-calendar" data-title="Study Calendar">
+          <div class="page-intro"><span class="eyebrow">A LITTLE LOOK AHEAD</span>
+            <div class="intro-row">
+              <div>
+                <h1>Your study calendar <span>☼</span></h1>
+                <p>Make room for the things that matter to you.</p>
+              </div>
+              <button class="primary-button" data-add-task>＋ Plan a task</button></div>
+          </div>
+          <div class="calendar-layout">
+            <section class="card calendar-card">
+              <div class="calendar-heading">
+                <div><span class="eyebrow">YOUR MONTH</span>
+                  <h2 id="calendar-month-label"></h2>
+                </div>
+                <div class="calendar-controls"><button id="cal-prev" aria-label="Previous month">‹</button><button id="cal-today">Today</button><button id="cal-next" aria-label="Next month">›</button></div>
+              </div>
+              <div class="calendar-grid" id="calendar-grid"></div>
+              <div class="calendar-legend"><span><i class="legend-dot lavender-dot"></i>Study task</span><span><i class="legend-dot peach-dot"></i>Selected day</span></div>
+            </section>
+            <aside class="card date-agenda"><span class="eyebrow">YOUR PLANS</span>
+              <h2 id="agenda-title">Pick a day</h2>
+              <div id="agenda-list"></div>
+              <button class="add-task-inline" id="agenda-add">＋ Add something to this day</button></aside>
+          </div>
+        </section>
+        <section class="view" id="view-focus" data-title="Focus Room">
+          <div class="page-intro center-intro"><span class="eyebrow">A LITTLE SPACE TO CONCENTRATE</span>
+            <h1>Your focus room <span>☁</span></h1>
+            <p>Take a breath, settle in, and give one thing your attention.</p>
+          </div>
+          <div class="focus-layout">
+            <section class="card focus-card">
+              <div class="focus-mode-tabs"><button class="focus-mode selected" data-mode="focus">Focus <small>study time</small></button><button class="focus-mode" data-mode="break">Tea break <small>10 min each hour</small></button></div>
+              <div class="timer-wrap">
+                <div class="timer-aura"></div>
+                <svg class="timer-svg" viewBox="0 0 240 240" aria-hidden="true"><circle class="timer-track" cx="120" cy="120" r="103"></circle><circle class="timer-progress" id="timer-progress" cx="120" cy="120" r="103"></circle></svg>
+                <div class="timer-center"><span class="timer-spark">✧</span><strong id="timer-display">00:25:00</strong><span id="timer-status">ready when you are</span></div>
+              </div>
+              <div class="timer-controls"><button class="timer-reset" id="timer-reset" aria-label="Reset timer">↺</button><button class="timer-start" id="timer-start">Begin focus <span>→</span></button><button class="timer-reset" id="timer-skip" aria-label="Skip timer">↠</button></div>
+              <div class="focus-settings"><label class="duration-label">Set your timer <span>hours · minutes · seconds</span></label>
+                <div class="time-picker" aria-label="Set focus duration">
+                  <input id="timer-hours" type="number" min="0" max="23" value="0" aria-label="Hours">
+                  <span>:</span>
+                  <input id="timer-minutes" type="number" min="0" max="59" value="25" aria-label="Minutes">
+                  <span>:</span>
+                  <input id="timer-seconds" type="number" min="0" max="59" value="0" aria-label="Seconds">
+                </div>
+                <label class="music-toggle">
+                <input id="music-enabled" type="checkbox">
+                <span>♫</span><span>Study music</span></label>
+                <select id="music-track" aria-label="Choose study music" disabled><option value="rain">Soft rain</option><option value="piano">Quiet piano</option><option value="forest">Forest ambience</option></select>
+              </div>
+              <p class="focus-gentle-note">No rush. Just you and this one little moment. ♡</p>
+            </section>
+            <aside class="focus-side">
+              <section class="card session-card"><span class="eyebrow">TODAY'S LITTLE WINS</span>
+                <div class="session-number"><strong id="session-count">0</strong><span>focus sessions</span></div>
+                <div class="session-dots" id="session-dots"><span></span><span></span><span></span><span></span></div>
+                <p>Every focused minute is a gift to your future self.</p>
+              </section>
+              <section class="card focus-note"><span class="note-star">✦</span><span class="eyebrow">A GENTLE REMINDER</span>
+                <p>It's okay to take breaks. Rest is part of the work, too.</p>
+                <span class="note-flower">✿</span></section>
+            </aside>
+          </div>
+        </section>
+        <section class="view" id="view-progress" data-title="Progress">
+          <div class="page-intro"><span class="eyebrow">LOOK HOW FAR YOU'VE COME</span>
+            <div class="intro-row">
+              <div>
+                <h1>Your progress <span>✦</span></h1>
+                <p>Small steps, lovely things. Here's your story so far.</p>
+              </div>
+              <div class="period-switch" id="period-switch"><button class="selected" data-period="week">This week</button><button data-period="month">This month</button></div>
+            </div>
+          </div>
+          <div class="progress-summary-grid">
+            <article class="card summary-tile summary-lav"><span>✧</span><small>STUDY TIME</small><strong id="progress-hours">0h</strong>
+              <p>time well spent</p>
+            </article>
+            <article class="card summary-tile summary-pink"><span>♡</span><small>TASKS COMPLETED</small><strong id="progress-tasks">0</strong>
+              <p>little wins collected</p>
+            </article>
+            <article class="card summary-tile summary-mint"><span>✿</span><small>DAILY AVERAGE</small><strong id="progress-average">0h</strong>
+              <p>making room to learn</p>
+            </article>
+          </div>
+          <section class="card progress-chart-card">
+            <div class="section-heading">
+              <div><span class="eyebrow">YOUR RHYTHM</span>
+                <h2 id="progress-chart-title">A week of showing up</h2>
+              </div>
+              <span class="chart-period-pill" id="progress-chart-range">LAST 7 DAYS</span></div>
+            <div class="large-chart" id="progress-chart"></div>
+          </section>
+          <section class="card history-card">
+            <div class="section-heading">
+              <div><span class="eyebrow">THE LITTLE THINGS ADD UP</span>
+                <h2>Recent study sessions</h2>
+              </div>
+            </div>
+            <div id="session-history"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <div class="modal-backdrop" id="task-modal" hidden>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="task-modal-title"><button class="modal-close" data-close-modal aria-label="Close">×</button><span class="eyebrow">MAKE A LITTLE PLAN</span>
+        <h2 id="task-modal-title">Add a task <span>✦</span></h2>
+        <p class="modal-subtitle">Get it out of your head and onto your list.</p>
+        <form id="task-form"><label for="task-title">What would you like to work on?</label>
+          <input id="task-title" name="title" placeholder="e.g. Read chapter three" required maxlength="100">
+          <div class="form-row">
+            <div><label for="task-subject">Subject</label>
+              <select id="task-subject" name="subject"></select>
+            </div>
+            <div><label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority"><option value="gentle">Gentle</option><option value="normal" selected>Just right</option><option value="important">Important</option></select>
+            </div>
+          </div>
+          <label for="task-due">A day for it</label>
+          <input id="task-due" name="due" type="date">
+          <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal>Maybe later</button><button class="primary-button" type="submit">Save my task <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="subject-modal" hidden>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title"><button class="modal-close" data-close-modal aria-label="Close">×</button><span class="eyebrow">MAKE IT YOURS</span>
+        <h2 id="subject-modal-title">A new subject <span>✿</span></h2>
+        <form id="subject-form"><label for="subject-name">What are you learning?</label>
+          <input id="subject-name" maxlength="32" placeholder="e.g. Creative writing" required>
+          <label>Pick a little colour</label>
+          <div class="color-picker" id="color-picker"><button type="button" class="color-choice selected" data-color="lavender" aria-label="Lavender"></button><button type="button" class="color-choice" data-color="pink" aria-label="Pink"></button><button type="button" class="color-choice" data-color="yellow" aria-label="Yellow"></button><button type="button" class="color-choice" data-color="mint" aria-label="Mint"></button><button type="button" class="color-choice" data-color="blue" aria-label="Blue"></button><button type="button" class="color-choice" data-color="peach" aria-label="Peach"></button></div>
+          <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal>Maybe later</button><button class="primary-button" type="submit">Add subject <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="profile-modal" hidden>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title"><button class="modal-close" id="profile-close" type="button" aria-label="Close profile">×</button><span class="eyebrow">YOUR LITTLE CORNER</span>
+        <h2 id="profile-modal-title">Set up your profile <span>✿</span></h2>
+        <p class="modal-subtitle">Choose a name and avatar for your StudyFlow space. This profile is saved on this device.</p>
+        <form id="profile-form"><label for="profile-name-input">Your name</label>
+          <input id="profile-name-input" maxlength="40" autocomplete="name" placeholder="e.g. Alex" required>
+          <label>Choose an avatar</label>
+          <div class="avatar-picker" id="avatar-picker" role="group" aria-label="Choose an avatar"><button type="button" class="avatar-choice selected" aria-label="Flower avatar" aria-pressed="true">✿</button><button type="button" class="avatar-choice" aria-label="Star avatar" aria-pressed="false">✦</button><button type="button" class="avatar-choice" aria-label="Book avatar" aria-pressed="false">▤</button><button type="button" class="avatar-choice" aria-label="Moon avatar" aria-pressed="false">☾</button><button type="button" class="avatar-choice" aria-label="Cloud avatar" aria-pressed="false">☁</button><button type="button" class="avatar-choice" aria-label="Sparkle avatar" aria-pressed="false">✧</button></div>
+          <div class="modal-actions"><button class="primary-button" type="submit">Save profile <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+    <section class="study-celebration" id="study-celebration" role="dialog" aria-modal="true" aria-labelledby="study-celebration-title" hidden>
+      <div class="spaghetti-rain" id="spaghetti-rain" aria-hidden="true"></div>
+      <div class="study-celebration-card"><span class="spaghetti-emoji" aria-hidden="true">🍝</span><span class="eyebrow">A LITTLE WIN WORTH CELEBRATING</span>
+        <h2 id="study-celebration-title">Congratulations!</h2>
+        <p id="study-celebration-message">You completed a successful study session. Great work showing up for yourself!</p>
+        <button class="primary-button" id="study-celebration-close" type="button">Back to studying <span>→</span></button></div>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
