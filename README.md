@@ -39,3 +39,9 @@ The profile, tasks, subjects, and focus sessions are stored in the browser's loc
 - `index.html` — page structure and views
 - `style.css` — layout, responsive styles, and animations
 - `script.js` — navigation, task and calendar interactions, persistence, and focus timer
+
+## 🌐 Live Demo
+
+**[Open StudyFlow ↗](https://manyaat13-svg.github.io/StudyFlow/)**
+
+Explore the live version of StudyFlow!
