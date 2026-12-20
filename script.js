@@ -325,7 +325,7 @@
   function showStudyCelebration() {
     const name=profile?.name?.trim();
     $('#study-celebration-title').textContent=name?`Congratulations, ${name}!`:'Congratulations!';
-    $('#study-celebration-message').textContent='You completed a successful study session. Every focused minute counts—well done!';
+    $('#study-celebration-message').textContent='You completed the study session. Every focused minute counts—well done!';
     $('#spaghetti-rain').innerHTML=Array.from({length:36},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--delay:${-(i%9)*.45}s;--duration:${5+i%5}s;--angle:${i*29%360}deg;--length:${28+i%7*6}px"></i>`).join('');
     $('#study-celebration').hidden=false;
     $('#study-celebration-close').focus()
