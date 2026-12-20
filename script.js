@@ -36,6 +36,14 @@
   ]), sessions = readStoredData('sessions', []);
   let profile = readStoredData('profile', null), chosenAvatar = profile?.avatar || '✿';
   if(!profile||typeof profile.name!=='string'||!profile.name.trim())profile=null;
+  if(profile&&!profile.id) {
+    profile.id=globalThis.crypto?.randomUUID?.()||`profile-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    write('profile',profile)
+  }
+  if(profile&&!readStoredData(`spotify-playlist-${profile.id}`,null)) {
+    const legacyPlaylist=readStoredData('spotify-link','');
+    if(legacyPlaylist)write(`spotify-playlist-${profile.id}`,legacyPlaylist)
+  }
   let taskFilter = 'all', selectedDate = todayKey, calendarDate = new Date(today.getFullYear(), today.getMonth(), 1), period = 'week';
   let timerMode = 'focus', secondsLeft = 25 * 60, timerHandle = null, editingId = null, subjectColor = 'lavender', toastHandle;
   let focusSeconds = 0, activeFocusSeconds = 0, audioContext = null, musicNodes = [], musicTimers = [];
@@ -430,9 +438,10 @@
     e.preventDefault();
     const name=$('#profile-name-input').value.trim();
     if(!name)return;
-    profile={name,avatar:chosenAvatar};
+    profile={...(profile||{}),id:profile?.id||(globalThis.crypto?.randomUUID?.()||`profile-${Date.now()}-${Math.random().toString(36).slice(2)}`),name,avatar:chosenAvatar};
     write('profile',profile);
     renderProfile();
+    renderMusicPlaylist();
     $('#profile-modal').hidden=true;
     toast('Your profile is ready ✨')
   });
@@ -591,29 +600,60 @@
   });
 
   $('#music-track').addEventListener('change',()=> {
-    const spotify=$('#music-track').value==='spotify';
-    $('#spotify-player').hidden=!spotify;
     stopMusic();
     if(timerHandle)startMusic()
   });
 
-  const spotifyStored=readStoredData('spotify-link','');
-  if(spotifyStored)$('#spotify-link').value=spotifyStored;
-  function loadSpotifyEmbed() {
-    const input=$('#spotify-link').value.trim();
+  function spotifyPlaylistDetails(value) {
     let url;
-    try { url=new URL(input) } catch { $('#spotify-hint').textContent='Enter a valid Spotify link to continue.'; return }
-    const match=url.hostname.match(/(^|\.)spotify\.com$/i)&&url.pathname.match(/^\/(playlist|album|track)\/([A-Za-z0-9]+)\/?$/);
-    if(!match) { $('#spotify-hint').textContent='Use a Spotify playlist, album, or track link.'; return }
-    const embed=$('#spotify-embed');
-    embed.src=`https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator`;
-    embed.hidden=false;
-    $('#spotify-hint').textContent='Press play in Spotify’s player. Playback may require a Spotify account.';
-    write('spotify-link',input);
+    try { url=new URL(value) } catch { return null }
+    if(!['open.spotify.com','www.open.spotify.com'].includes(url.hostname.toLowerCase()))return null;
+    const match=url.pathname.match(/^\/playlist\/([A-Za-z0-9]+)\/?$/);
+    return match?{id:match[1],url:`https://open.spotify.com/playlist/${match[1]}`}:null
   }
-  $('#spotify-load').addEventListener('click',loadSpotifyEmbed);
-  $('#spotify-link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadSpotifyEmbed()}});
-  if(spotifyStored)loadSpotifyEmbed();
+  const playlistStorageKey=()=>profile?`spotify-playlist-${profile.id}`:null;
+  function renderMusicPlaylist() {
+    const key=playlistStorageKey();
+    const saved=key?readStoredData(key,''):'';
+    const details=spotifyPlaylistDetails(saved);
+    $('#music-playlist-preview').hidden=!details;
+    if(details) {
+      $('#music-playlist-embed').src=`https://open.spotify.com/embed/playlist/${details.id}?utm_source=generator`;
+      $('#music-preview-link').href=details.url;
+      $('#music-preview-title').textContent='Your Spotify playlist';
+      $('#music-playlist-url').value=details.url
+    } else {
+      $('#music-playlist-embed').removeAttribute('src');
+      $('#music-playlist-url').value=''
+    }
+  }
+  $('#music-playlist-form').addEventListener('submit',e=> {
+    e.preventDefault();
+    const details=spotifyPlaylistDetails($('#music-playlist-url').value.trim());
+    if(!details) {
+      $('#music-playlist-hint').textContent='Paste a valid Spotify playlist link to save it.';
+      return
+    }
+    if(!profile) {
+      $('#music-playlist-hint').textContent='Create your StudyFlow profile first to save a personal playlist.';
+      openProfile();
+      return
+    }
+    if(!write(playlistStorageKey(),details.url)) {
+      $('#music-playlist-hint').textContent='This playlist could not be saved in this browser.';
+      return
+    }
+    renderMusicPlaylist();
+    $('#music-playlist-hint').textContent='Playlist saved to this StudyFlow profile. Press play in Spotify when you’re ready.';
+    toast('Your playlist is saved ♫')
+  });
+  $('#music-remove').addEventListener('click',()=> {
+    const key=playlistStorageKey();
+    if(key)localStorage.removeItem(`studyflow-${key}`);
+    renderMusicPlaylist();
+    $('#music-playlist-hint').textContent='Playlist removed from this profile.'
+  });
+  renderMusicPlaylist();
 
   $('#timer-start').addEventListener('click',()=> {
     if(timerHandle) {

@@ -93,6 +93,19 @@
             </section>
           </div>
           <div class="quote-strip"><span class="quote-flower">✿</span><span id="quote-text">You don't have to see the whole staircase, just take the first step.</span><span class="quote-heart">♡</span></div>
+          <section class="card dashboard-music-card" aria-labelledby="music-section-title">
+            <div class="music-section-heading"><div><span class="eyebrow">YOUR PERSONAL SOUNDTRACK</span><h2 id="music-section-title">Study music <span>♫</span></h2><p>Save your own Spotify playlist here and listen whenever you study.</p></div><span class="music-note-art" aria-hidden="true">♫</span></div>
+            <form class="music-playlist-form" id="music-playlist-form">
+              <label for="music-playlist-url">Your Spotify playlist link</label>
+              <div class="music-playlist-input-row"><input id="music-playlist-url" type="url" placeholder="https://open.spotify.com/playlist/…" autocomplete="url"><button class="primary-button" type="submit" id="music-save">Save playlist</button></div>
+              <p class="music-form-hint" id="music-playlist-hint" aria-live="polite">Paste a playlist link from your Spotify account. Playback starts only when you press play.</p>
+            </form>
+            <div class="music-playlist-preview" id="music-playlist-preview" hidden>
+              <div class="music-preview-copy"><span class="music-preview-icon" aria-hidden="true">♫</span><div><span class="eyebrow">SAVED FOR YOUR PROFILE</span><strong id="music-preview-title">Your Spotify playlist</strong><a id="music-preview-link" href="#" target="_blank" rel="noopener noreferrer">Open playlist in Spotify ↗</a></div></div>
+              <button class="music-remove-button" id="music-remove" type="button">Remove playlist</button>
+              <iframe id="music-playlist-embed" title="Your Spotify playlist" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+          </section>
         </section>
         <section class="view" id="view-tasks" data-title="My Tasks">
           <div class="page-intro"><span class="eyebrow">ONE THING AT A TIME</span>
@@ -177,13 +190,7 @@
                 <label class="music-toggle">
                 <input id="music-enabled" type="checkbox">
                 <span>♫</span><span>Study music</span></label>
-                <select id="music-track" aria-label="Choose study music" disabled><option value="rain">Gentle rain</option><option value="piano">Soft piano</option><option value="forest">Forest birds</option><option value="beach">Beach waves</option><option value="meadow">Birdsong &amp; breeze</option><option value="spotify">Spotify playlist or track</option></select>
-                <div class="spotify-player" id="spotify-player" hidden>
-                  <label for="spotify-link">Spotify playlist, album, or track link</label>
-                  <div class="spotify-link-row"><input id="spotify-link" type="url" placeholder="https://open.spotify.com/playlist/…" autocomplete="url"><button type="button" id="spotify-load">Load</button></div>
-                  <p id="spotify-hint" aria-live="polite">Paste a Spotify link to listen in the player.</p>
-                  <iframe id="spotify-embed" title="Spotify study music" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" hidden></iframe>
-                </div>
+                <select id="music-track" aria-label="Choose study music" disabled><option value="rain">Gentle rain</option><option value="piano">Soft piano</option><option value="forest">Forest birds</option><option value="beach">Beach waves</option><option value="meadow">Birdsong &amp; breeze</option></select>
               </div>
               <p class="focus-gentle-note">No rush. Just you and this one little moment. ♡</p>
             </section>
