@@ -38,7 +38,7 @@
   if(!profile||typeof profile.name!=='string'||!profile.name.trim())profile=null;
   let taskFilter = 'all', selectedDate = todayKey, calendarDate = new Date(today.getFullYear(), today.getMonth(), 1), period = 'week';
   let timerMode = 'focus', secondsLeft = 25 * 60, timerHandle = null, editingId = null, subjectColor = 'lavender', toastHandle;
-  let focusSeconds = 0, activeFocusSeconds = 0, audioContext = null, musicNodes = [];
+  let focusSeconds = 0, activeFocusSeconds = 0, audioContext = null, musicNodes = [], musicTimers = [];
   const saveAppData = () => {
     write('tasks',tasks);
     write('subjects',subjects);
@@ -246,6 +246,8 @@
   }
 
   function stopMusic() {
+    musicTimers.forEach(clearTimeout);
+    musicTimers=[];
     musicNodes.forEach(n=> {
       try {
         n.stop()
@@ -264,30 +266,53 @@
     audioContext ||= new Audio();
     audioContext.resume();
     const track=$('#music-track').value;
-    if(track==='rain') {
-      const size=audioContext.sampleRate*2,buffer=audioContext.createBuffer(1,size,audioContext.sampleRate),data=buffer.getChannelData(0);
-      for(let i=0;i<size;i++)data[i]=(Math.random()*2-1)*.12;
-      const source=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),gain=audioContext.createGain();
-      source.buffer=buffer;
-      source.loop=true;
-      filter.type='lowpass';
-      filter.frequency.value=900;
-      gain.gain.value=.2;
-      source.connect(filter).connect(gain).connect(audioContext.destination);
-      source.start();
-      musicNodes=[source]
-    } else {
-      const notes=track==='piano'?[261.63,329.63,392,523.25]:[174.61,220,261.63,293.66];
-      notes.forEach((freq,i)=> {
-        const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-        osc.type=track==='piano'?'sine':'triangle';
-        osc.frequency.value=freq;
-        gain.gain.value=.018/(i+1);
-        osc.connect(gain).connect(audioContext.destination);
-        osc.start();
-        musicNodes.push(osc)
-      })
-    }
+    const ctx=audioContext;
+    const playTone=(freq,duration=.35,volume=.025,type='sine',endFreq=freq)=> {
+      const osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;
+      osc.type=type;
+      osc.frequency.setValueAtTime(freq,now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(35,endFreq),now+duration);
+      gain.gain.setValueAtTime(.0001,now);
+      gain.gain.exponentialRampToValueAtTime(volume,now+.025);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now); osc.stop(now+duration+.03);
+    };
+    const playNoise=(duration,volume,lowpass,highpass=0)=> {
+      const size=Math.ceil(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,size,ctx.sampleRate),data=buffer.getChannelData(0);
+      for(let i=0;i<size;i++)data[i]=Math.random()*2-1;
+      const source=ctx.createBufferSource(),low=ctx.createBiquadFilter(),gain=ctx.createGain();
+      source.buffer=buffer; low.type='lowpass'; low.frequency.value=lowpass;
+      let output=low;
+      if(highpass){const high=ctx.createBiquadFilter();high.type='highpass';high.frequency.value=highpass;low.connect(high);output=high}
+      const now=ctx.currentTime;gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+duration*.35);gain.gain.linearRampToValueAtTime(.0001,now+duration);
+      source.connect(low);output.connect(gain).connect(ctx.destination);source.start();source.stop(now+duration+.02);
+    };
+    const chirp=()=> {
+      const base=950+Math.random()*1250, count=2+Math.floor(Math.random()*3);
+      for(let i=0;i<count;i++)musicTimers.push(setTimeout(()=>playTone(base+Math.random()*350,.09+Math.random()*.09,.012,'sine',base*.72),i*(110+Math.random()*70)));
+    };
+    const piano=()=> {
+      const notes=[261.63,293.66,329.63,392,440,523.25,587.33],root=notes[Math.floor(Math.random()*notes.length)];
+      playTone(root,1.5+Math.random()*1.3,.018);
+      if(Math.random()>.35)musicTimers.push(setTimeout(()=>playTone(root*1.25,1.1,.009),180+Math.random()*500));
+    };
+    const schedule=()=> {
+      if(!timerHandle||!$('#music-enabled').checked)return;
+      if(track==='rain')playNoise(2+Math.random()*3,.055,500+Math.random()*900,120);
+      if(track==='piano')piano();
+      if(track==='forest'||track==='meadow'){
+        if(Math.random()<(track==='forest'?.62:.82))chirp();
+        if(Math.random()<(track==='meadow'?.48:.28))playNoise(2+Math.random()*3,.012,650,180);
+      }
+      if(track==='beach'){
+        playNoise(4+Math.random()*4,.055,850,90);
+        if(Math.random()>.5)musicTimers.push(setTimeout(()=>playNoise(2,.018,1600,450),900+Math.random()*1100));
+      }
+      musicTimers.push(setTimeout(schedule,track==='piano'?1100+Math.random()*1800:track==='beach'?3300+Math.random()*2600:800+Math.random()*1800));
+    };
+    // Start after the timer click handler has marked the session active.
+    musicTimers.push(setTimeout(schedule,0));
   }
 
   function logFocusSession(seconds) {
