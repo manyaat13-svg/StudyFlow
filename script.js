@@ -261,6 +261,7 @@
   function startMusic() {
     stopMusic();
     if(!$('#music-enabled').checked)return;
+    if($('#music-track').value==='spotify')return;
     const Audio=window.AudioContext||window.webkitAudioContext;
     if(!Audio)return;
     audioContext ||= new Audio();
@@ -590,8 +591,29 @@
   });
 
   $('#music-track').addEventListener('change',()=> {
+    const spotify=$('#music-track').value==='spotify';
+    $('#spotify-player').hidden=!spotify;
+    stopMusic();
     if(timerHandle)startMusic()
   });
+
+  const spotifyStored=readStoredData('spotify-link','');
+  if(spotifyStored)$('#spotify-link').value=spotifyStored;
+  function loadSpotifyEmbed() {
+    const input=$('#spotify-link').value.trim();
+    let url;
+    try { url=new URL(input) } catch { $('#spotify-hint').textContent='Enter a valid Spotify link to continue.'; return }
+    const match=url.hostname.match(/(^|\.)spotify\.com$/i)&&url.pathname.match(/^\/(playlist|album|track)\/([A-Za-z0-9]+)\/?$/);
+    if(!match) { $('#spotify-hint').textContent='Use a Spotify playlist, album, or track link.'; return }
+    const embed=$('#spotify-embed');
+    embed.src=`https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator`;
+    embed.hidden=false;
+    $('#spotify-hint').textContent='Press play in Spotify’s player. Playback may require a Spotify account.';
+    write('spotify-link',input);
+  }
+  $('#spotify-load').addEventListener('click',loadSpotifyEmbed);
+  $('#spotify-link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadSpotifyEmbed()}});
+  if(spotifyStored)loadSpotifyEmbed();
 
   $('#timer-start').addEventListener('click',()=> {
     if(timerHandle) {
